@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ShopEase | Online Shopping</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<a class="logo" href="#">
+🛍️ ShopEase
+</a>
+
+<input
+type="search"
+id="search"
+placeholder="Search products, brands..."
+>
+
+<div class="header-actions">
+
+<button id="themeBtn">🌙</button>
+
+<button class="cart-icon" id="cartJump">
+🛒
+<span id="cartCount">0</span>
+</button>
+
+</div>
+
+</header>
+
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+<div class="hero-copy">
+
+<span class="eyebrow">
+THE BIGGEST SHOPPING FESTIVAL
+</span>
+
+<h1>
+Find your next<br>
+<span>favourite thing.</span>
+</h1>
+
+<p>
+Fresh picks, great prices and exciting deals.
+</p>
+
+<button class="primary-btn" onclick="shopNow()">
+Explore Products →
+</button>
+
+</div>
+
+<div class="hero-art">
+
+<div class="sale-bubble">
+UP TO
+<strong>70%</strong>
+OFF
+</div>
+
+<div class="hero-emoji">
+🛍️
+</div>
+
+</div>
+
+</section>
+
+
+<!-- BENEFITS -->
+
+<section class="benefits">
+
+<div>🚚
+<span>
+<b>Fast Delivery</b>
+<small>To your doorstep</small>
+</span>
+</div>
+
+<div>🔒
+<span>
+<b>Secure Shopping</b>
+<small>Safer checkout</small>
+</span>
+</div>
+
+<div>🎁
+<span>
+<b>Member Discounts</b>
+<small>Verify your phone</small>
+</span>
+</div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section class="section categories">
+
+<div class="section-heading">
+
+<div>
+<span class="eyebrow">SHOP BY</span>
+<h2>Explore Categories</h2>
+</div>
+
+</div>
+
+
+<div class="category-container">
+
+<button class="category-card cat-blue"
+onclick="filterCategory('Electronics')">
+
+<span>📱</span>
+<b>Electronics</b>
+<small>Smart tech & more</small>
+
+</button>
+
+
+<button class="category-card cat-pink"
+onclick="filterCategory('Fashion')">
+
+<span>👕</span>
+<b>Fashion</b>
+<small>Everyday style</small>
+
+</button>
+
+
+<button class="category-card cat-yellow"
+onclick="filterCategory('Footwear')">
+
+<span>👟</span>
+<b>Footwear</b>
+<small>Step out in style</small>
+
+</button>
+
+
+<button class="category-card cat-purple"
+onclick="filterCategory('Watches')">
+
+<span>⌚</span>
+<b>Watches</b>
+<small>Time to shine</small>
+
+</button>
+
+
+<button class="category-card cat-green"
+onclick="filterCategory('Accessories')">
+
+<span>🎧</span>
+<b>Accessories</b>
+<small>Little extras</small>
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+
+<section class="section product-area" id="shop">
+
+<div class="section-heading">
+
+<div>
+<span class="eyebrow">HANDPICKED FOR YOU</span>
+<h2 id="categoryTitle">Popular Products</h2>
+</div>
+
+<button class="text-btn" onclick="showAllProducts()">
+View All →
+</button>
+
+</div>
+
+<section id="productsSection" class="products">
+
+</section>
+
+</section>
+
+
+<!-- DISCOUNT BANNER -->
+
+<section class="section member-banner">
+
+<div>
+
+<span class="eyebrow">
+EXTRA SAVINGS
+</span>
+
+<h2>Unlock Your Member Discount 🎉</h2>
+
+<p>
+Verify your mobile number to reveal an additional
+5% discount at checkout.
+</p>
+
+</div>
+
+<button class="light-btn"
+onclick="document.getElementById('deliveryForm').scrollIntoView({behavior:'smooth'})">
+
+Verify Phone Number
+
+</button>
+
+</section>
+
+
+<!-- CHECKOUT -->
+
+<section class="section checkout-layout">
+
+
+<!-- DELIVERY DETAILS -->
+
+<div class="panel delivery-panel">
+
+<span class="eyebrow">
+CHECKOUT DETAILS
+</span>
+
+<h2>Delivery Information</h2>
+
+
+<form id="deliveryForm">
+
+<label>Full Name</label>
+
+<input
+type="text"
+id="customerName"
+required
+placeholder="Enter your full name"
+>
+
+
+<label>Mobile Number</label>
+
+<div class="phone-row">
+
+<span>+91</span>
+
+<input
+type="tel"
+id="phone"
+maxlength="10"
+pattern="[6-9][0-9]{9}"
+required
+placeholder="10-digit mobile number"
+>
+
+</div>
+
+
+<button type="button"
+class="outline-btn"
+id="sendOtpBtn">
+
+Send OTP
+
+</button>
+
+
+<div id="otpArea" class="otp-area hidden">
+
+<label>Enter OTP</label>
+
+<input
+type="text"
+id="otp"
+maxlength="6"
+placeholder="Enter 6-digit OTP"
+>
+
+<button type="button"
+class="outline-btn"
+id="verifyOtpBtn">
+
+Verify Number
+
+</button>
+
+<p id="otpHint" class="hint"></p>
+
+</div>
+
+
+<p id="verifiedStatus" class="verified hidden">
+
+✓ Mobile number verified!
+Extra discount unlocked.
+
+</p>
+
+
+<label>Delivery Address</label>
+
+<textarea
+id="address"
+rows="3"
+required
+placeholder="House number, street, area">
+</textarea>
+
+
+<div class="two-fields">
+
+<div>
+
+<label>City</label>
+
+<input
+type="text"
+id="city"
+required
+placeholder="Enter city"
+>
+
+</div>
+
+
+<div>
+
+<label>PIN Code</label>
+
+<input
+type="text"
+id="pincode"
+maxlength="6"
+pattern="[0-9]{6}"
+required
+placeholder="6-digit PIN"
+>
+
+</div>
+
+</div>
+
+
+<label>Landmark (Optional)</label>
+
+<input
+type="text"
+id="landmark"
+placeholder="Nearby landmark"
+>
+
+</form>
+
+</div>
+
+
+<!-- SHOPPING CART -->
+
+<div class="panel cart-panel" id="cart">
+
+<span class="eyebrow">
+YOUR ORDER
+</span>
+
+<h2>Shopping Cart</h2>
+
+
+<div id="cartItems" class="cart-items">
+
+<p class="empty-cart">
+Your cart is empty.
+</p>
+
+</div>
+
+
+<div class="bill-row">
+
+<span>Subtotal</span>
+
+<b>₹<span id="subtotal">0</span></b>
+
+</div>
+
+
+<div class="bill-row discount-row">
+
+<span>Member Discount (5%)</span>
+
+<b>
+− ₹<span id="discountAmount">0</span>
+</b>
+
+</div>
+
+
+<div class="bill-row total-row">
+
+<span>Total</span>
+
+<b>₹<span id="total">0</span></b>
+
+</div>
+
+
+<p id="discountNote" class="hint">
+
+Verify your mobile number to unlock 5% discount.
+
+</p>
+
+
+<button id="checkout" class="primary-btn full-btn">
+
+Place Order →
+
+</button>
+
+
+<p class="secure-note">
+
+🔒 Demo checkout — no payment collected.
+
+</p>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- PRODUCT VIEW POPUP -->
+
+<div id="productModal" class="modal hidden">
+
+<div class="modal-card">
+
+<button class="modal-close"
+onclick="closeProductModal()">
+
+×
+</button>
+
+<img id="modalImage" alt="Product">
+
+<div class="modal-info">
+
+<span class="eyebrow">
+PRODUCT DETAILS
+</span>
+
+<h2 id="modalName"></h2>
+
+<p id="modalCategory"></p>
+
+<p id="modalRating"></p>
+
+<h3 id="modalPrice"></h3>
+
+<p id="modalDiscount"></p>
+
+<button id="modalAddBtn"
+class="primary-btn full-btn">
+
+Add To Cart
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast"></div>
+
+
+<footer>
+
+<h3>🛍️ ShopEase</h3>
+
+<p>Online Shopping Website Mini Project</p>
+
+<small>Made for learning and demonstration.</small>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
